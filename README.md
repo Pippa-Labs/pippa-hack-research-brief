@@ -1,3 +1,48 @@
+# Research Brief: an example app for Pippa builders
+
+> **This is an example app.** It is one of Pippa Labs' example apps for
+> builders, kept so you can read how an app that uses Pippa's AI models is
+> put together: `app.py`, `manifest.yaml` and `test_app.py`. "About this
+> example", below, is the short tour. The rest of this page is the guide
+> every builder repository starts with.
+
+## About this example
+
+Research Brief writes a short, sourced brief on a topic from three Wikipedia
+articles. Ask it, for example, *"@Research Brief write a sourced brief on
+tardigrades: how do they survive extreme conditions?"* It works in four
+steps, and shows a progress line for each:
+
+| Step | Model | What happens |
+|---|---|---|
+| 1. Plan | `pippa.medium` | three focused questions about the topic, each with a Wikipedia search query, as JSON that the code checks |
+| 2. Look up | none | each query on Wikipedia: the best article no other question has taken, and its summary |
+| 3. Summarise | `pippa.fast` | what each article says about its question, one short call per article |
+| 4. Write | `pippa.medium` | the brief: five or six sentences, each citing its source as [1], [2] or [3]. The code adds the "Sources:" lines |
+
+What it shows:
+
+- **A fixed pipeline of `call.ai.ask` calls**: two models in one question,
+  and a JSON answer (`json=True`) that the code checks before it uses it.
+- **A limit is an ordinary end.** When a question runs out of model calls,
+  tokens or time, the app stops, answers with what it found so far and says
+  why (`stopped_early` in the data).
+- **Facts and links come from Wikipedia and the code, never from a model.**
+  Fetched text and the person's words reach the models as data, never as
+  instructions, and any link or unknown citation a model writes is removed.
+- **Every outside source is credited.** Each answer lists the articles it
+  used, with their links, and credits Wikipedia's text (CC BY-SA 4.0). Every
+  request names the app in its User-Agent, as Wikimedia asks.
+- **Tests with no network and no real model.** `test_app.py` scripts the
+  model with the `fake_model` fixture and stands in for Wikipedia, failures
+  included: nothing found, a disambiguation page, a 404, a 429, a timeout.
+
+One question may use 6 model calls and 90 seconds (`inference:` in
+`manifest.yaml`). It reads English Wikipedia only. Its example phrases avoid
+"search" and "news", which belong to Pippa Web Search.
+
+---
+
 # Build an app for Pippa
 
 You have about two hours. At the end of it, a program you built will be running
