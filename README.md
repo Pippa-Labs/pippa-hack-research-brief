@@ -1,12 +1,11 @@
-# Research Brief: an example app for Pippa builders
+# Research Brief
 
-> **This is an example app.** It is one of Pippa Labs' example apps for
-> builders, kept so you can read how an app that uses Pippa's AI models is
-> put together: `app.py`, `manifest.yaml` and `test_app.py`. "About this
-> example", below, is the short tour. The rest of this page is the guide
-> every builder repository starts with.
+> **Research Brief** (`hack.research_brief`, by Orbit Lab) is an app that uses
+> Pippa's AI models: `app.py`, `manifest.yaml` and `test_app.py`. "About this
+> app", below, is the short tour. The rest of this page is the guide every
+> builder repository starts with.
 
-## About this example
+## About this app
 
 Research Brief writes a short, sourced brief on a topic from three Wikipedia
 articles. Ask it, for example, *"@Research Brief write a sourced brief on

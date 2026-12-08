@@ -160,7 +160,7 @@ def ask(fake_model, inputs=None, wikipedia=None, **options):
 def test_the_manifest_declares_the_two_models_and_small_limits():
     manifest = App().manifest
     assert manifest.app_id == "hack.research_brief"
-    assert manifest.summary.startswith("Example app:")
+    assert manifest.summary.startswith("Writes a short, sourced brief")
     assert [outcome.id for outcome in manifest.outcomes] == ["research.brief"]
     assert list(manifest.model_ids) == ["pippa.medium", "pippa.fast"]
     assert manifest.inference.as_dict() == {

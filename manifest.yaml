@@ -16,22 +16,22 @@ manifest_version: 1
 # Nothing is kept between calls. Every app runs with `persistence: none`.
 persistence: none
 
-# The public name shown with the app ("by Example Apps"): a pseudonym, never a
+# The public name shown with the app ("by Orbit Lab"): a pseudonym, never a
 # real name or an email address. It does not decide who owns the app: the
 # repository does (docs/REVIEW_AND_SHARING.md).
-app_author_name: "Example Apps"
+app_author_name: "Orbit Lab"
 
 app:
   # Fixed by the repository's name: Pippa-Labs/pippa-hack-research-brief.
   id: hack.research_brief
   name: Research Brief
-  version: 0.1.0
+  version: 0.1.1
   # Written for someone deciding whether to install it: what it does and what
   # it sends anywhere. The routing model reads roughly its first sentence, so
   # that sentence says what the app produces. Never the word "by": the badge
   # "[via <name> <version> by <author>]" is split on it.
   summary: >-
-    Example app: writes a short, sourced brief on a topic from three Wikipedia
+    Writes a short, sourced brief on a topic from three Wikipedia
     articles, with titles and links. It sends the topic to Wikipedia and to
     Pippa's AI models.
 
